@@ -20,6 +20,9 @@
     <link rel="manifest" href="/manifest.webmanifest" />
   </head>
   <body>
+    <!-- 맨 위로(#top) 기준점. sticky 머리말에 두면 화면에 늘 붙어 있어 스크롤되지 않으므로 문서 맨 처음에 둔다. -->
+    <div id="top" aria-hidden="true"></div>
+
     <!-- 아이콘 모음: 화면 낭독기에서는 숨기고, 버튼의 글자로 뜻을 전달한다. -->
     <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
       <defs>
@@ -81,7 +84,7 @@
     <p class="sr-only" id="queueAnnouncer" role="status" aria-live="polite"></p>
 
     <!-- 머리말 -->
-    <header class="site-header" id="top">
+    <header class="site-header">
       <div class="shell header-row">
         <a class="brand" href="#top">
           <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg>

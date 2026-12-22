@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>여백 — 한글 문서(HWP·HWPX) 용량 줄이기</title>
+    <meta
+      name="description"
+      content="HWP·HWPX 문서 속 큰 사진만 다시 압축해 파일 크기를 줄입니다. 글과 표는 그대로, 파일은 브라우저 안에서만 처리합니다."
+    />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta property="og:title" content="여백 — 한글 문서, 가볍게" />
+    <meta
+      property="og:description"
+      content="HWP·HWPX 속 큰 사진만 다시 압축합니다. 글과 표, 배치는 그대로. 파일은 서버로 전송되지 않습니다."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body>
+    <!-- 아이콘 모음: 화면 낭독기에서는 숨기고, 버튼의 글자로 뜻을 전달한다. -->
+    <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+      <defs>
+        <symbol id="i-logo" viewBox="0 0 32 32">
+          <rect width="32" height="32" fill="currentColor" />
+          <path fill="#fff" d="M7 7h18v5H7zM7 15h18v2H7zM7 20h18v2H7zM7 25h10v2H7z" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 3v12M7 10l5 5 5-5M5 20h14" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <rect x="5" y="10" width="14" height="10" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24">
+          <path d="M4 12h15M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="M5 12.5l4.5 4.5L19.5 7" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="M12 4l9 16H3L12 4zM12 10v4M12 17v.5" />
+        </symbol>
+        <symbol id="i-archive" viewBox="0 0 24 24">
+          <path d="M4 7h16v13H4zM3 4h18v3H3zM10 11h4" />
+        </symbol>
+        <symbol id="i-chevron-up" viewBox="0 0 24 24">
+          <path d="M5 15l7-7 7 7" />
+        </symbol>
+        <symbol id="i-drop" viewBox="0 0 24 24">
+          <path d="M12 3v13M7 11l5 5 5-5M4 20h16" />
+        </symbol>
+        <symbol id="i-retry" viewBox="0 0 24 24">
+          <path d="M4 12a8 8 0 0 1 13.6-5.7M20 4v5h-5M20 12a8 8 0 0 1-13.6 5.7M4 20v-5h5" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+          <circle cx="12" cy="12" r="2.8" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v6M12 7.2v.5" />
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <p class="sr-only" id="queueAnnouncer" role="status" aria-live="polite"></p>
+
+    <!-- 머리말 -->
+    <header class="site-header" id="top">
+      <div class="shell header-row">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg>
+          <span class="brand-word">여백<span class="brand-dot">.</span></span>
+          <span class="brand-tag">HWP·HWPX 경량화</span>
+        </a>
+        <nav class="site-nav" aria-label="주요 메뉴">
+          <a href="#how">작동 방식</a>
+          <a href="#faq">자주 묻는 질문</a>
+          <button
+            type="button"
+            class="offline-btn"
+            id="offlineButton"
+            data-dialog="offlineDialog"
+            aria-haspopup="dialog"
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>오프라인 사용</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- 첫 화면 -->
+      <section class="hero shell" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-line" aria-hidden="true"></span>한글 문서 경량화</p>
+          <h1 id="heroTitle">문서는 그대로,<br /><span class="hero-accent">보내기는 가볍게.</span></h1>
+          <p class="lede">
+            HWP·HWPX 속 큰 사진만 다시 압축합니다. 글과 표, 배치는 그대로 두고 파일의 무게만 줄입니다.
+          </p>
+          <div class="privacy-note" role="note" aria-label="파일 처리 안내">
+            <span class="privacy-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-lock"></use></svg>
+            </span>
+            <div>
+              <strong>파일은 이 브라우저를 벗어나지 않습니다.</strong>
+              <p>서버 업로드 없음 · 설치 없음 · 결과는 이 기기에만</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <section class="dropzone" id="dropzone" aria-labelledby="dropTitle" aria-describedby="dropDesc">
+            <span class="crop crop-tl" aria-hidden="true"></span>
+            <span class="crop crop-tr" aria-hidden="true"></span>
+            <span class="crop crop-bl" aria-hidden="true"></span>
+            <span class="crop crop-br" aria-hidden="true"></span>
+
+            <div class="dz-head">
+              <span class="dz-label">파일 작업대</span>
+              <span class="dz-formats">.hwp · .hwpx</span>
+            </div>
+
+            <div class="dz-body">
+              <div class="drop-art" aria-hidden="true">
+                <svg viewBox="0 0 208 152" role="presentation">
+                  <path d="M48 2v4M48 146v4M165 2v4M165 146v4" stroke="#0b0d12" stroke-width="1" />
+                  <rect x="12" y="12" width="72" height="128" fill="#0b2fd1" />
+                  <rect x="22" y="22" width="52" height="38" fill="#fff" />
+                  <path
+                    d="M22 72h52M22 82h40M22 92h52M22 102h30M22 114h52M22 124h36"
+                    stroke="#fff"
+                    stroke-width="2"
+                  />
+                  <path d="M96 76h26M114 68l8 8-8 8" fill="none" stroke="#0b0d12" stroke-width="2.4" />
+                  <path d="M136 20v112" stroke="#0b0d12" stroke-width="1" stroke-dasharray="3 4" />
+                  <rect x="150" y="12" width="34" height="128" fill="#0b2fd1" />
+                  <rect x="156" y="22" width="22" height="22" fill="#fff" />
+                  <path
+                    d="M156 54h22M156 62h16M156 70h22M156 78h12M156 90h22M156 98h18M156 106h22M156 114h14"
+                    stroke="#fff"
+                    stroke-width="1.6"
+                  />
+                  <rect x="191" y="8" width="8" height="8" fill="#0b0d12" />
+                  <path d="M12 146h72M150 146h34" stroke="#0b0d12" stroke-width="1" />
+                </svg>
+              </div>
+
+              <div class="dz-copy">
+                <h2 id="dropTitle">파일을 여기로 끌어다 놓으세요</h2>
+                <p id="dropDesc">또는 버튼을 눌러 고르세요. 여러 파일을 한 번에 넣어도 차례대로 처리합니다.</p>
+                <div class="dz-actions">
+                  <button class="btn btn-primary" id="pickButton" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                    <span>파일 선택</span>
+                  </button>
+                  <span class="dz-alias">원본은 수정되지 않아요</span>
+                </div>
+              </div>
+            </div>
+
+            <fieldset class="strength">
+              <legend class="strength-legend">
+                압축 강도 <span class="legend-note">사진 한 장의 목표 용량</span>
+              </legend>
+              <div class="strength-grid">
+                <label class="strength-option">
+                  <input type="radio" name="strength" value="light" />
+                  <span class="so-body">
+                    <span class="so-top">
+                      <span class="so-name">가볍게</span>
+                      <span class="so-meta">60KB</span>
+                    </span>
+                    <span class="so-hint">업로드·메신저</span>
+                  </span>
+                </label>
+                <label class="strength-option">
+                  <input type="radio" name="strength" value="balanced" checked />
+                  <span class="so-body">
+                    <span class="so-top">
+                      <span class="so-name">균형</span>
+                      <span class="so-meta">100KB</span>
+                    </span>
+                    <span class="so-hint">권장</span>
+                  </span>
+                </label>
+                <label class="strength-option">
+                  <input type="radio" name="strength" value="sharp" />
+                  <span class="so-body">
+                    <span class="so-top">
+                      <span class="so-name">선명하게</span>
+                      <span class="so-meta">180KB</span>
+                    </span>
+                    <span class="so-hint">인쇄·제출</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="strength-option strength-target" id="targetOption">
+                <input type="radio" name="strength" id="strengthTarget" value="target" />
+                <div class="so-body target-body">
+                  <label class="target-main" for="strengthTarget">
+                    <span class="so-top">
+                      <span class="so-name">목표 용량에 맞추기</span>
+                      <span class="target-badge">문서 전체</span>
+                    </span>
+                    <span class="so-hint">큰 사진부터 예산을 배분해 목표 이하로 맞춥니다</span>
+                  </label>
+                  <div class="goal-side">
+                    <div class="goal-field">
+                      <input
+                        id="goalSize"
+                        class="goal-input"
+                        type="number"
+                        min="0.1"
+                        max="200"
+                        step="0.1"
+                        value="5"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        aria-label="문서 전체 목표 용량(메가바이트)"
+                      />
+                      <span class="goal-unit" aria-hidden="true">MB 이하</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+          </section>
+          <input
+            id="fileInput"
+            class="sr-only"
+            type="file"
+            accept=".hwp,.hwpx"
+            multiple
+            tabindex="-1"
+            aria-hidden="true"
+            aria-label="한글 파일 고르기"
+          />
+        </div>
+      </section>
+
+      <!-- 작업대: 파일을 넣으면 나타난다 -->
+      <section class="workbench shell" id="workbench" aria-labelledby="workTitle" hidden>
+        <header class="workbench-head">
+          <div>
+            <p class="section-label">01 / 작업대</p>
+            <h2 id="workTitle" tabindex="-1">변환 결과</h2>
+          </div>
+          <div class="workbench-tools" id="workbenchTools"></div>
+        </header>
+
+        <div class="ledger-strip" id="ledgerStrip" hidden>
+          <div class="ledger-main">
+            <span class="ledger-label">전체 결과</span>
+            <p class="ledger-numbers" id="ledgerNumbers"></p>
+          </div>
+          <div class="ledger-delta" id="ledgerDelta"></div>
+          <div class="ledger-pattern" aria-hidden="true"></div>
+        </div>
+
+        <div class="jobs" id="jobList"></div>
+        <p class="workbench-hint">강도는 파일을 넣을 때 적용됩니다. 결과는 이 페이지를 닫으면 사라집니다.</p>
+      </section>
+
+      <!-- 작동 방식 -->
+      <section class="how" id="how" aria-labelledby="howTitle">
+        <div class="shell">
+          <header class="section-head">
+            <p class="section-label">02 / 작동 방식</p>
+            <h2 id="howTitle">사진만 다시 씁니다.<br />문서의 나머지는 그대로입니다.</h2>
+          </header>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-no" aria-hidden="true">01</span>
+              <h3>파일 구조를 읽습니다</h3>
+              <p>
+                HWP 5.0 복합 문서와 HWPX 패키지를 브라우저 안에서 엽니다. 암호나 배포용 보호가 걸린 파일은 손대지 않고
+                이유를 알려드립니다.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step-no" aria-hidden="true">02</span>
+              <h3>사진만 다시 압축합니다</h3>
+              <p>
+                먼저 썸네일·촬영 정보 같은 메타데이터를 픽셀 변화 없이 정리합니다. 사진은 JPEG로, 도장·QR·문서 캡처 같은
+                그래픽은 또렷한 PNG로, 투명한 그림은 알파를 살린 PNG로 저장합니다. HWPX에 표시된 크기를 알면 인쇄 DPI에
+                맞춰 해상도를 정합니다.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step-no" aria-hidden="true">03</span>
+              <h3>새 파일로 저장합니다</h3>
+              <p>
+                글·표·수식·도형은 건드리지 않습니다. 바뀐 사진 형식에 맞춰 연결 정보만 고치고, 이름 뒤에 ‘_가볍게’가
+                붙은 새 파일을 만듭니다. 문서 전체 목표 용량을 정하면 사진들이 예산을 나눠 쓰도록 자동으로 맞춥니다.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 자주 묻는 질문 -->
+      <section class="faq shell" id="faq" aria-labelledby="faqTitle">
+        <header class="faq-head">
+          <p class="section-label">03 / 자주 묻는 질문</p>
+          <h2 id="faqTitle">알아두면 좋은 것들</h2>
+          <p class="faq-note">
+            줄인 사진은 크게 인쇄하면 흐릿해 보일 수 있습니다. 원본은 따로 보관하세요.
+          </p>
+        </header>
+        <div class="faq-list">
+          <details name="faq" open>
+            <summary>어떤 파일을 줄일 수 있나요?</summary>
+            <div class="faq-answer">
+              <p>
+                한글 5.0 이상에서 만든 .hwp와 .hwpx 파일을 지원합니다. 암호가 걸린 문서, 배포용 문서, 보안·인증이
+                설정된 문서, HWP 3.x 이하 파일은 줄일 수 없습니다. 손상된 파일이나 다른 프로그램의 파일을 넣으면 이유를
+                화면에 표시합니다.
+              </p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary>글자나 표 모양이 달라지지 않나요?</summary>
+            <div class="faq-answer">
+              <p>
+                본문과 서식 정보는 읽기만 하고 그대로 다시 담습니다. 바꾸는 것은 큰 사진의 데이터와, 사진 형식이 바뀔
+                때 필요한 확장자·패키지 연결 정보뿐입니다. 다만 사진을 JPEG로 바꾸거나 해상도를 낮추면 크게 인쇄할 때
+                원본보다 흐릿할 수 있습니다.
+              </p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary>사진 화질은 어느 정도까지 유지되나요?</summary>
+            <div class="faq-answer">
+              <p>
+                ‘균형’은 사진 한 장이 파일 안에서 100KB를 넘지 않도록 긴 변 1600px 이내에서 가장 높은 화질을 찾습니다.
+                ‘선명하게’는 180KB·2200px, ‘가볍게’는 60KB·1280px이 기준입니다. HWPX에 그림 표시 크기가 적혀 있으면
+                150·220·300DPI를 기준으로 필요한 해상도까지만 남기고, 너무 작아지지 않도록 최소 긴 변을 지킵니다. 이미
+                목표보다 작은 사진과 움직이는 그림, TIFF는 원본 그대로 둡니다.
+              </p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary>목표 용량은 어떻게 맞추나요?</summary>
+            <div class="faq-answer">
+              <p>
+                압축 강도 아래의 ‘목표 용량에 맞추기’를 고르고 원하는 크기(예: 5MB)를 넣으면, 문서 전체가 목표 이하가
+                되도록 사진마다 상한을 자동으로 나눕니다. 작은 사진은 그대로 두고 큰 사진부터 예산을 배분하며, 남는
+                용량이 있으면 화질을 조금씩 되돌립니다. 사진이 아닌 개체가 너무 커서 목표에 닿지 못하면 결과에 이유와
+                부족한 용량을 표시합니다.
+              </p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary>도장이나 QR도 선명하게 남나요?</summary>
+            <div class="faq-answer">
+              <p>
+                색이 적고 경계가 뚜렷한 그림은 문서 캡처·도장·QR 같은 그래픽으로 보고 JPEG가 아닌 팔레트 PNG로
+                저장합니다. 글자와 경계가 뭉개지지 않아 도장·직인·서명·QR에 유리합니다. 다만 모든 그림을 자동으로
+                완벽하게 구분할 수는 없으니, 결과의 ‘사진별 결과 보기’와 전/후 미리보기로 중요한 그림을 꼭 확인하세요.
+              </p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary>큰 사진이 없으면 어떻게 되나요?</summary>
+            <div class="faq-answer">
+              <p>
+                결과가 원본보다 작아지지 않으면 저장 버튼을 보여주지 않고, 줄일 사진이 없다고 알려드립니다. 사진이 여러
+                장인데 한 장당 용량이 작다면 ‘가볍게’를 선택해 다시 시도해 보세요. 그래도 결과가 원본보다 작아지지 않으면
+                새 파일을 만들지 않습니다.
+              </p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary>파일이 정말 서버로 가지 않나요?</summary>
+            <div class="faq-answer">
+              <p>
+                네. 여백은 서버 없이 동작하는 정적 웹앱입니다. 파일 읽기, 이미지 압축, 새 파일 조립은 모두 지금 쓰는
+                브라우저 안에서 끝나고, 압축 과정에서 파일을 외부로 보내는 요청을 만들지 않습니다. 배포본은
+                <code>connect-src 'none'</code> 보안 정책으로 페이지의 외부 연결과 fetch·XHR·WebSocket을 모두 막습니다.
+                계정, 광고, 접속 통계 도구도 넣지 않았습니다. 브라우저 개발자 도구의 네트워크 탭에서 확인할 수 있습니다.
+              </p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary>오프라인에서도 쓸 수 있나요?</summary>
+            <div class="faq-answer">
+              <p>
+                한 번 페이지를 연 뒤에는 화면과 기능이 브라우저에 저장되어 인터넷 없이도 열 수 있습니다. 상단이나 아래의
+                ‘오프라인 사용’ 안내에서 앱으로 설치하는 방법을 확인하세요. 설치한 앱은 지원 브라우저에서 .hwp·.hwpx
+                파일을 ‘여백으로 열기’로 바로 받을 수도 있습니다. 오프라인에서도 파일은 기기 안에서만 처리됩니다.
+              </p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary>결과 파일은 어디에 저장되나요?</summary>
+            <div class="faq-answer">
+              <p>
+                저장 버튼을 누르면 브라우저의 다운로드 폴더에 새 파일로 저장됩니다. 원본 파일은 바뀌지 않으며, 작업
+                목록은 페이지를 닫거나 ‘목록 비우기’를 누르면 사라집니다.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- 바닥글 -->
+    <footer class="site-footer">
+      <div class="shell footer-main">
+        <div class="footer-brand">
+          <a class="brand brand-invert" href="#top">
+            <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg>
+            <span class="brand-word">여백<span class="brand-dot">.</span></span>
+            <span class="sr-only">맨 위로</span>
+          </a>
+          <p>HWP·HWPX 속 큰 사진만 다시 압축하는 브라우저 도구.</p>
+        </div>
+        <nav class="footer-links" aria-label="안내와 기록">
+          <button type="button" data-dialog="privacyDialog" aria-haspopup="dialog">파일 처리 원칙</button>
+          <button type="button" data-dialog="offlineDialog" aria-haspopup="dialog">오프라인 사용</button>
+          <button type="button" data-dialog="updatesDialog" aria-haspopup="dialog">업데이트 내역</button>
+          <a href="#top">
+            <span>맨 위로</span>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-up"></use></svg>
+          </a>
+        </nav>
+      </div>
+      <div class="shell footer-meta">
+        <p>© 2026 여백. 파일은 서버로 전송되지 않습니다.</p>
+        <p>HWP·HWPX · 브라우저에서만 처리</p>
+      </div>
+    </footer>
+
+    <!-- 끌어다 놓는 동안 보이는 안내 -->
+    <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+      <div class="drop-overlay-inner">
+        <svg class="icon drop-overlay-icon"><use href="#i-drop"></use></svg>
+        <p>여기에 놓으면 바로 시작합니다</p>
+        <span>.hwp · .hwpx · 여러 파일 가능</span>
+      </div>
+    </div>
+
+    <!-- 파일 처리 원칙 -->
+    <dialog class="dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <p class="dialog-kicker">원칙</p>
+            <h2 id="privacyTitle">파일 처리 원칙</h2>
+          </div>
+          <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="파일 처리 원칙 닫기">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div class="privacy-status" role="note">
+            <span class="status-dot is-ready" aria-hidden="true"></span>
+            <p id="connectionStatus">
+              <strong>외부 연결 차단됨</strong> — 이 페이지는 압축 과정에서 어떤 서버로도 요청을 보내지 않습니다.
+            </p>
+          </div>
+          <section>
+            <h3>브라우저 안에서만</h3>
+            <p>
+              여백은 서버가 없습니다. 파일을 읽고 사진을 압축해 새 파일로 조립하는 모든 과정이 지금 쓰는 기기의
+              브라우저 메모리 안에서 일어납니다. 파일을 외부로 보내거나 보관하지 않습니다.
+            </p>
+          </section>
+          <section>
+            <h3>바꾸는 것과 그대로 두는 것</h3>
+            <p>
+              다시 압축하는 대상은 사진 데이터뿐입니다. 먼저 사진 속 메타데이터(썸네일·촬영 정보·주석)를 픽셀 변화 없이
+              정리하고, 목표에 맞추기 위해 필요할 때만 사진을 다시 인코딩합니다. 사진을 다른 형식으로 바꿀 때는 확장자와
+              패키지 연결 정보(content.hpf, DocInfo의 그림 확장자 기록)를 함께 맞춥니다. 글, 표, 수식, 도형, 스크립트,
+              미리보기 등 나머지 데이터는 원본 그대로 복사합니다.
+            </p>
+          </section>
+          <section>
+            <h3>남는 것</h3>
+            <ul>
+              <li>결과 파일은 페이지 메모리에만 있다가 ‘목록 비우기’를 누르거나 페이지를 닫으면 사라집니다.</li>
+              <li>원본 파일은 수정하지 않습니다.</li>
+              <li>계정, 쿠키, 광고, 분석 도구로 파일이나 사용 기록을 모으지 않습니다.</li>
+              <li>오프라인 캐시에는 앱 화면과 기능만 저장되며 문서 내용은 저장되지 않습니다.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>한계</h3>
+            <p>
+              암호·배포용·보안 문서, HWP 3.x 이하, TIFF 사진, 움직이는 그림은 줄이지 않습니다. 사진을 바꾸면 크게
+              인쇄할 때 원본보다 흐릿할 수 있으니 원본을 함께 보관하세요.
+            </p>
+          </section>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn btn-ink" data-close-dialog>닫기</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 오프라인 사용 -->
+    <dialog class="dialog" id="offlineDialog" aria-labelledby="offlineTitle">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <p class="dialog-kicker">설치</p>
+            <h2 id="offlineTitle">인터넷 없이도 사용하기</h2>
+          </div>
+          <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="오프라인 사용 안내 닫기">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div class="offline-status" role="status">
+            <span class="status-dot" id="offlineStatusDot" aria-hidden="true"></span>
+            <span id="offlineStatusText">오프라인 캐시 상태를 확인하는 중…</span>
+          </div>
+          <ol class="offline-steps">
+            <li>
+              <span class="offline-step-no" aria-hidden="true">1</span>
+              <p>이 페이지를 한 번 열면 앱의 화면과 기능이 브라우저에 저장됩니다.</p>
+            </li>
+            <li>
+              <span class="offline-step-no" aria-hidden="true">2</span>
+              <p>
+                주소창의 설치 아이콘이나 브라우저 메뉴의 ‘앱 설치’를 선택하세요. 설치 버튼이 보이면 바로 눌러도 됩니다.
+              </p>
+            </li>
+            <li>
+              <span class="offline-step-no" aria-hidden="true">3</span>
+              <p>설치한 여백은 인터넷이 끊겨도 같은 방식으로 동작합니다. 파일은 여전히 기기 안에서만 처리됩니다.</p>
+            </li>
+          </ol>
+          <p class="dialog-small">
+            설치한 앱은 홈 화면이나 앱 목록에 ‘여백’으로 나타납니다. 브라우저에 따라 설치 메뉴 대신 ‘홈 화면에 추가’로
+            표시될 수 있습니다.
+          </p>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn btn-primary" id="installAppButton" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            <span>앱으로 설치</span>
+          </button>
+          <button type="button" class="btn btn-ink" data-close-dialog>닫기</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 업데이트 내역 -->
+    <dialog class="dialog" id="updatesDialog" aria-labelledby="updatesTitle">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <p class="dialog-kicker">기록</p>
+            <h2 id="updatesTitle">업데이트 내역</h2>
+          </div>
+          <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="업데이트 내역 닫기">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <ol class="timeline">
+            <li class="timeline-item">
+              <time class="timeline-date" datetime="2026-12-22">2026-12-22</time>
+              <div class="timeline-content">
+                <h3>목표 용량·사진별 진단 · v1.1.0</h3>
+                <ul>
+                  <li>문서 전체 목표 용량(예: 5MB 이하)을 정하면 사진들이 예산을 나눠 쓰도록 자동으로 맞춥니다.</li>
+                  <li>썸네일·촬영 정보 같은 메타데이터를 픽셀 변화 없이 먼저 정리합니다.</li>
+                  <li>사진은 JPEG, 도장·QR·문서 캡처 같은 그래픽은 또렷한 PNG, 투명한 그림은 알파를 살린 PNG로 저장합니다.</li>
+                  <li>HWPX에 표시된 그림 크기를 읽어 인쇄 DPI에 맞는 해상도를 고릅니다.</li>
+                  <li>처리를 백그라운드에서 실행해 화면이 멈추지 않고, 진행 중 취소하거나 설정을 바꿔 다시 압축할 수 있습니다.</li>
+                  <li>사진별 전/후 크기·해상도·처리 방식을 표로 보고, 미리보기로 직접 비교할 수 있습니다.</li>
+                  <li>작은 화면에서 첫 화면에 파일 선택 버튼이 바로 보이도록 다듬고, 새 버전 알림과 ‘여백으로 열기’를 더했습니다.</li>
+                  <li>HWP 그림 확장자 길이 제한을 없애고 압축 폭탄 방어와 테스트를 보강했습니다.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-date" datetime="2026-12-22">2026-12-22</time>
+              <div class="timeline-content">
+                <h3>첫 공개 · v1.0.0</h3>
+                <ul>
+                  <li>HWP 5.0과 HWPX 파일에서 큰 사진만 다시 압축하는 기능을 만들었습니다.</li>
+                  <li>가볍게(60KB) · 균형(100KB) · 선명하게(180KB) 세 가지 압축 강도를 넣었습니다.</li>
+                  <li>투명한 그림은 알파 채널을 살린 PNG로, 나머지는 회전 정보를 지키는 JPEG로 저장합니다.</li>
+                  <li>여러 파일을 차례로 처리하고, 결과를 ZIP 하나로 묶어 저장할 수 있습니다.</li>
+                  <li>인터넷 없이도 쓸 수 있도록 오프라인 설치를 지원합니다.</li>
+                  <li>사진이 아닌 개체와 움직이는 그림, TIFF는 원본 그대로 둡니다.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn btn-ink" data-close-dialog>닫기</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 사진 전/후 미리보기 -->
+    <dialog class="dialog dialog-preview" id="previewDialog" aria-labelledby="previewTitle">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <p class="dialog-kicker">사진 비교</p>
+            <h2 id="previewTitle">전/후 미리보기</h2>
+          </div>
+          <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="미리보기 닫기">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="dialog-body preview-body">
+          <p class="preview-meta" id="previewMeta"></p>
+          <div class="preview-grid" id="previewGrid">
+            <figure class="preview-figure" id="previewBeforeFigure">
+              <div class="preview-frame">
+                <img id="previewBeforeImg" alt="" />
+              </div>
+              <figcaption><b>전</b><span id="previewBeforeInfo"></span></figcaption>
+            </figure>
+            <figure class="preview-figure" id="previewAfterFigure">
+              <div class="preview-frame">
+                <img id="previewAfterImg" alt="" />
+              </div>
+              <figcaption><b>후</b><span id="previewAfterInfo"></span></figcaption>
+            </figure>
+          </div>
+          <p class="dialog-small">
+            화면 확인용 축소 이미지입니다. 실제 저장 품질은 확대·인쇄했을 때 조금 다를 수 있으니 중요한 그림은 원본과 함께
+            보관하세요.
+          </p>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn btn-ink" data-close-dialog>닫기</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 새 버전 알림 -->
+    <div class="update-toast" id="updateToast" hidden>
+      <div class="update-toast-copy" role="status">
+        <strong>새 버전이 준비됐어요.</strong>
+        <span>새로 고쳐 최신 화면으로 바꿀 수 있어요.</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-small" id="updateReloadButton">새로 고침</button>
+      <button type="button" class="icon-btn update-toast-close" id="updateDismissButton" aria-label="새 버전 안내 닫기">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

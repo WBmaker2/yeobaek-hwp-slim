@@ -1,0 +1,24 @@
+{
+  "name": "yeobaek-hwp-slim",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "description": "HWP·HWPX 문서의 큰 사진만 다시 압축해 용량을 줄이는 브라우저 도구와 CLI",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "cli": "tsx cli/yeobaek.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "axe-core": "^4.14.1",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

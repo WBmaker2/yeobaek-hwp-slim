@@ -71,8 +71,11 @@ describe("압축 설정", () => {
   });
 
   it("설정 이름과 작업 행 선택값 변환", () => {
-    expect(settingLabel({ mode: "profile", profileId: "balanced" })).toBe("균형 · 100KB");
+    expect(settingLabel({ mode: "profile", profileId: "light" })).toBe("가볍게 · 300KB");
+    expect(settingLabel({ mode: "profile", profileId: "balanced" })).toBe("균형 · 500KB");
+    expect(settingLabel({ mode: "profile", profileId: "sharp" })).toBe("선명하게 · 1MB");
     expect(settingLabel({ mode: "target", targetBytes: 5_000_000 })).toBe("목표 5MB 이하");
+    expect(defaultSettings()).toEqual({ mode: "profile", profileId: "sharp" });
     expect(settingsFromSelectValue("light", defaultSettings())).toEqual({ mode: "profile", profileId: "light" });
     expect(settingsFromSelectValue("target", defaultSettings())).toEqual({ mode: "target", targetBytes: 5_000_000 });
     expect(settingsFromSelectValue("sharp", { mode: "target", targetBytes: 10_000_000 })).toEqual({ mode: "profile", profileId: "sharp" });

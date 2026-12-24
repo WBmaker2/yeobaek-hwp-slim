@@ -30,7 +30,7 @@ const USAGE = `여백 CLI v${VERSION} — HWP·HWPX 문서의 사진만 다시 �
   npm run cli -- <파일...> [옵션]
 
 옵션
-  -p, --profile <light|balanced|sharp>  사진 한 장 기준 강도 (기본: balanced)
+  -p, --profile <light|balanced|sharp>  사진 한 장 기준 강도 (기본: sharp)
   -t, --target <MB>                     문서 전체 목표 용량 (예: 5, 2.5, 0.5)
   -o, --out <폴더>                      결과 파일을 저장할 폴더 (기본: 원본과 같은 폴더)
       --details                         사진별 처리 결과를 함께 출력
@@ -46,7 +46,7 @@ const USAGE = `여백 CLI v${VERSION} — HWP·HWPX 문서의 사진만 다시 �
 function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
     files: [],
-    profile: "balanced",
+    profile: "sharp",
     targetBytes: null,
     outDir: null,
     json: false,

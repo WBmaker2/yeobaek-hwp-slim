@@ -107,7 +107,7 @@ function goalWarning(goal: GoalOutcome | undefined): string[] {
 
 /**
  * 한글 파일 하나를 줄인다. 파일은 이 함수 밖으로 나가지 않으며, 원본 File 객체는 바뀌지 않는다.
- * - profile: 사진 한 장이 목표(60/100/180KB)를 넘지 않도록 한다.
+ * - profile: 사진 한 장이 목표(300KB/500KB/1MB)를 넘지 않도록 한다.
  * - target: 문서 전체가 목표 바이트 이하가 되도록 사진 예산을 자동 배분한다.
  * 새 파일이 원본보다 작아졌을 때만 blob을 돌려주고, 아니면 changed=false와 이유를 돌려준다.
  */

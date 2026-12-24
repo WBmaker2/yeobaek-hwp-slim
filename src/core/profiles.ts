@@ -6,7 +6,7 @@ export interface CompressionProfile {
   name: string;
   /** 사진 한 장이 차지할 목표 용량(바이트). 파일 안에서 실제로 차지하는 크기 기준 */
   targetBytes: number;
-  /** "60KB"처럼 짧게 보여 줄 목표 용량 */
+  /** "300KB"처럼 짧게 보여 줄 목표 용량 */
   targetLabel: string;
   /** 긴 변의 최대 픽셀 수. 원본이 더 작으면 키우지 않는다. */
   maxEdge: number;
@@ -25,8 +25,8 @@ export const PROFILES: Record<ProfileId, CompressionProfile> = {
   light: {
     id: "light",
     name: "가볍게",
-    targetBytes: 60_000,
-    targetLabel: "60KB",
+    targetBytes: 300_000,
+    targetLabel: "300KB",
     maxEdge: 1280,
     minEdge: 640,
     targetDpi: 150,
@@ -37,8 +37,8 @@ export const PROFILES: Record<ProfileId, CompressionProfile> = {
   balanced: {
     id: "balanced",
     name: "균형",
-    targetBytes: 100_000,
-    targetLabel: "100KB",
+    targetBytes: 500_000,
+    targetLabel: "500KB",
     maxEdge: 1600,
     minEdge: 800,
     targetDpi: 220,
@@ -49,8 +49,8 @@ export const PROFILES: Record<ProfileId, CompressionProfile> = {
   sharp: {
     id: "sharp",
     name: "선명하게",
-    targetBytes: 180_000,
-    targetLabel: "180KB",
+    targetBytes: 1_000_000,
+    targetLabel: "1MB",
     maxEdge: 2200,
     minEdge: 1000,
     targetDpi: 300,
@@ -61,7 +61,7 @@ export const PROFILES: Record<ProfileId, CompressionProfile> = {
 };
 
 export const PROFILE_ORDER: ProfileId[] = ["light", "balanced", "sharp"];
-export const DEFAULT_PROFILE: ProfileId = "balanced";
+export const DEFAULT_PROFILE: ProfileId = "sharp";
 
 /** 문서 전체 목표 용량을 맞출 때 쓰는 기본 화질·해상도 범위 */
 export const GOAL_PROFILE: CompressionProfile = {

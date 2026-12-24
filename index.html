@@ -188,29 +188,29 @@
                   <span class="so-body">
                     <span class="so-top">
                       <span class="so-name">가볍게</span>
-                      <span class="so-meta">60KB</span>
+                      <span class="so-meta">300KB</span>
                     </span>
                     <span class="so-hint">업로드·메신저</span>
                   </span>
                 </label>
                 <label class="strength-option">
-                  <input type="radio" name="strength" value="balanced" checked />
+                  <input type="radio" name="strength" value="balanced" />
                   <span class="so-body">
                     <span class="so-top">
                       <span class="so-name">균형</span>
-                      <span class="so-meta">100KB</span>
+                      <span class="so-meta">500KB</span>
                     </span>
                     <span class="so-hint">권장</span>
                   </span>
                 </label>
                 <label class="strength-option">
-                  <input type="radio" name="strength" value="sharp" />
+                  <input type="radio" name="strength" value="sharp" checked />
                   <span class="so-body">
                     <span class="so-top">
                       <span class="so-name">선명하게</span>
-                      <span class="so-meta">180KB</span>
+                      <span class="so-meta">1MB</span>
                     </span>
-                    <span class="so-hint">인쇄·제출</span>
+                    <span class="so-hint">인쇄·제출 · 기본</span>
                   </span>
                 </label>
               </div>
@@ -353,8 +353,8 @@
             <summary>사진 화질은 어느 정도까지 유지되나요?</summary>
             <div class="faq-answer">
               <p>
-                ‘균형’은 사진 한 장이 파일 안에서 100KB를 넘지 않도록 긴 변 1600px 이내에서 가장 높은 화질을 찾습니다.
-                ‘선명하게’는 180KB·2200px, ‘가볍게’는 60KB·1280px이 기준입니다. HWPX에 그림 표시 크기가 적혀 있으면
+                ‘균형’은 사진 한 장이 파일 안에서 500KB를 넘지 않도록 긴 변 1600px 이내에서 가장 높은 화질을 찾습니다.
+                ‘선명하게’는 1MB·2200px, ‘가볍게’는 300KB·1280px이 기준입니다. HWPX에 그림 표시 크기가 적혀 있으면
                 150·220·300DPI를 기준으로 필요한 해상도까지만 남기고, 너무 작아지지 않도록 최소 긴 변을 지킵니다. 이미
                 목표보다 작은 사진과 움직이는 그림, TIFF는 원본 그대로 둡니다.
               </p>
@@ -581,6 +581,17 @@
         </div>
         <div class="dialog-body">
           <ol class="timeline">
+            <li class="timeline-item">
+              <time class="timeline-date" datetime="2026-12-24">2026-12-24</time>
+              <div class="timeline-content">
+                <h3>색 보존 수정 · 기본 설정 변경</h3>
+                <ul>
+                  <li>그래픽·투명 그림을 팔레트 PNG로 저장할 때 밝고 선명한 색이 사라지고 흑백처럼 보이던 문제를 고쳐 원래 색을 그대로 유지합니다.</li>
+                  <li>기본 압축 강도를 ‘선명하게’로 바꿨습니다.</li>
+                  <li>사진 한 장의 목표 용량을 가볍게 300KB · 균형 500KB · 선명하게 1MB로 올렸습니다.</li>
+                </ul>
+              </div>
+            </li>
             <li class="timeline-item">
               <time class="timeline-date" datetime="2026-12-22">2026-12-22</time>
               <div class="timeline-content">

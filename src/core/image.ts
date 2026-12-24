@@ -537,7 +537,7 @@ function pngChunk(type: string, payload: Uint8Array): Uint8Array {
 }
 
 /** 색을 255개 이하의 팔레트로 줄여 알파 채널까지 살린 PNG를 만든다. */
-async function quantizeToPng(image: ImageData): Promise<Uint8Array> {
+export async function quantizeToPng(image: ImageData): Promise<Uint8Array> {
   const { width: w, height: h, data: px } = image;
   if (w === 0 || h === 0) throw new Error("empty image");
 
@@ -592,7 +592,8 @@ async function quantizeToPng(image: ImageData): Promise<Uint8Array> {
   }
 
   const palette: Array<[number, number, number, number]> = [[0, 0, 0, 0]];
-  const slotByBin = new Int32Array(32769).fill(-1);
+  // keyOf는 R·G·B 각 5비트와 알파 3비트를 합친 18비트 값(0~262143)에 1을 더해 쓴다.
+  const slotByBin = new Int32Array((1 << 18) + 1).fill(-1);
   for (const box of boxes) {
     let n = 0;
     let r = 0;

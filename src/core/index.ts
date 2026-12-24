@@ -22,6 +22,7 @@ export {
 } from "./profiles";
 export type { ProfileId, CompressionProfile } from "./profiles";
 export {
+  DEFAULT_TARGET_BYTES,
   defaultSettings,
   formatMegabytes,
   bytesToMegabytes,

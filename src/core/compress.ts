@@ -676,7 +676,7 @@ export async function shrinkFile(
 
   warnings.push(...baseWarnings(stats));
   if (targetBytes === null && after > UPLOAD_HINT_BYTES) {
-    warnings.push("결과가 아직 5MB보다 커요. 사진이 많다면 ‘가볍게’ 강도로 다시 시도해 보세요.");
+    warnings.push("결과가 아직 5MB보다 커요. 사진이 많다면 ‘목표 용량에 맞추기’로 문서 전체 목표(예: 20MB)를 정해 더 줄여 보세요.");
   }
 
   const [stem] = splitExtension(file.name);

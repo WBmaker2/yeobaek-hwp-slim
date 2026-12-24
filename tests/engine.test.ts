@@ -75,9 +75,14 @@ describe("압축 설정", () => {
     expect(settingLabel({ mode: "profile", profileId: "balanced" })).toBe("균형 · 500KB");
     expect(settingLabel({ mode: "profile", profileId: "sharp" })).toBe("선명하게 · 1MB");
     expect(settingLabel({ mode: "target", targetBytes: 5_000_000 })).toBe("목표 5MB 이하");
-    expect(defaultSettings()).toEqual({ mode: "profile", profileId: "sharp" });
+    expect(defaultSettings()).toEqual({ mode: "target", targetBytes: 5_000_000 });
+    expect(settingLabel(defaultSettings())).toBe("목표 5MB 이하");
     expect(settingsFromSelectValue("light", defaultSettings())).toEqual({ mode: "profile", profileId: "light" });
     expect(settingsFromSelectValue("target", defaultSettings())).toEqual({ mode: "target", targetBytes: 5_000_000 });
+    expect(settingsFromSelectValue("target", { mode: "profile", profileId: "sharp" }, 20_000_000)).toEqual({
+      mode: "target",
+      targetBytes: 20_000_000,
+    });
     expect(settingsFromSelectValue("sharp", { mode: "target", targetBytes: 10_000_000 })).toEqual({ mode: "profile", profileId: "sharp" });
     expect(settingsFromSelectValue("target", { mode: "target", targetBytes: 10_000_000 })).toEqual({ mode: "target", targetBytes: 10_000_000 });
   });

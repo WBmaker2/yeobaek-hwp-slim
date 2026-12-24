@@ -2,6 +2,7 @@ import "./styles.css";
 import { UserError } from "./core/errors";
 import { isProfileId, PROFILES } from "./core/profiles";
 import {
+  DEFAULT_TARGET_BYTES,
   defaultSettings,
   formatMegabytes,
   parseGoalMegabytes,
@@ -159,7 +160,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 /* ───────────────────────── 압축 설정 ───────────────────────── */
 
 function rawGoalBytes(): number {
-  return parseGoalMegabytes(goalSizeInput.value)?.bytes ?? 5_000_000;
+  return parseGoalMegabytes(goalSizeInput.value)?.bytes ?? DEFAULT_TARGET_BYTES;
 }
 
 function readGlobalSettings(): CompressionSettings | null {
@@ -358,7 +359,7 @@ function refreshSettingSelectLabels(): void {
 
 function onSettingChange(job: Job): void {
   if (job.state === "working" || job.state === "queued") return;
-  const next = settingsFromSelectValue(job.settingSelect.value, job.settings);
+  const next = settingsFromSelectValue(job.settingSelect.value, job.settings, rawGoalBytes());
   if (settingEqual(next, job.settings)) return;
   job.settings = next;
   populateSettingSelect(job);

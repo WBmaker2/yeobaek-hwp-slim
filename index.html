@@ -204,26 +204,26 @@
                   </span>
                 </label>
                 <label class="strength-option">
-                  <input type="radio" name="strength" value="sharp" checked />
+                  <input type="radio" name="strength" value="sharp" />
                   <span class="so-body">
                     <span class="so-top">
                       <span class="so-name">선명하게</span>
                       <span class="so-meta">1MB</span>
                     </span>
-                    <span class="so-hint">인쇄·제출 · 기본</span>
+                    <span class="so-hint">인쇄·제출</span>
                   </span>
                 </label>
               </div>
 
               <div class="strength-option strength-target" id="targetOption">
-                <input type="radio" name="strength" id="strengthTarget" value="target" />
+                <input type="radio" name="strength" id="strengthTarget" value="target" checked />
                 <div class="so-body target-body">
                   <label class="target-main" for="strengthTarget">
                     <span class="so-top">
                       <span class="so-name">목표 용량에 맞추기</span>
                       <span class="target-badge">문서 전체</span>
                     </span>
-                    <span class="so-hint">큰 사진부터 예산을 배분해 목표 이하로 맞춥니다</span>
+                    <span class="so-hint">큰 사진부터 예산을 배분해 목표 이하로 맞춥니다 · 기본 5MB</span>
                   </label>
                   <div class="goal-side">
                     <div class="goal-field">
@@ -587,8 +587,9 @@
                 <h3>색 보존 수정 · 기본 설정 변경</h3>
                 <ul>
                   <li>그래픽·투명 그림을 팔레트 PNG로 저장할 때 밝고 선명한 색이 사라지고 흑백처럼 보이던 문제를 고쳐 원래 색을 그대로 유지합니다.</li>
-                  <li>기본 압축 강도를 ‘선명하게’로 바꿨습니다.</li>
+                  <li>기본 압축 설정을 ‘목표 용량에 맞추기 5MB 이하’로 정했습니다.</li>
                   <li>사진 한 장의 목표 용량을 가볍게 300KB · 균형 500KB · 선명하게 1MB로 올렸습니다.</li>
+                  <li>결과가 5MB보다 클 때 ‘목표 용량에 맞추기’로 더 줄이도록 안내하고, 작업별로 바꾼 목표 용량이 실제 입력값과 같게 적용되도록 고쳤습니다.</li>
                 </ul>
               </div>
             </li>

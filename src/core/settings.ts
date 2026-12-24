@@ -1,18 +1,14 @@
-import {
-  DEFAULT_PROFILE,
-  GOAL_MAX_BYTES,
-  GOAL_MIN_BYTES,
-  isProfileId,
-  PROFILES,
-  type ProfileId,
-} from "./profiles";
+import { GOAL_MAX_BYTES, GOAL_MIN_BYTES, isProfileId, PROFILES, type ProfileId } from "./profiles";
 
 export type CompressionSettings =
   | { mode: "profile"; profileId: ProfileId }
   | { mode: "target"; targetBytes: number };
 
+/** 기본 압축 설정: 문서 전체 목표 용량 5MB 이하 */
+export const DEFAULT_TARGET_BYTES = 5_000_000;
+
 export function defaultSettings(): CompressionSettings {
-  return { mode: "profile", profileId: DEFAULT_PROFILE };
+  return { mode: "target", targetBytes: DEFAULT_TARGET_BYTES };
 }
 
 export function isTargetSettings(settings: CompressionSettings): settings is { mode: "target"; targetBytes: number } {
@@ -54,11 +50,15 @@ export function settingEqual(a: CompressionSettings, b: CompressionSettings): bo
 
 /**
  * 작업 행의 설정 선택 상자에서 고른 값을 새 설정으로 바꾼다.
- * "target"을 고르면 현재 작업의 목표 용량을 유지하고, 없으면 기본 목표(5MB)를 쓴다.
+ * "target"을 고르면 현재 작업의 목표 용량을 유지하고, 없으면 fallback 목표(기본 5MB)를 쓴다.
  */
-export function settingsFromSelectValue(value: string, previous: CompressionSettings): CompressionSettings {
+export function settingsFromSelectValue(
+  value: string,
+  previous: CompressionSettings,
+  fallbackTargetBytes = DEFAULT_TARGET_BYTES,
+): CompressionSettings {
   if (value === "target") {
-    return { mode: "target", targetBytes: previous.mode === "target" ? previous.targetBytes : 5_000_000 };
+    return { mode: "target", targetBytes: previous.mode === "target" ? previous.targetBytes : fallbackTargetBytes };
   }
   if (isProfileId(value)) return { mode: "profile", profileId: value };
   return previous;

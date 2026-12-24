@@ -9,14 +9,19 @@ import { basename, dirname, join, resolve } from "node:path";
 import { shrinkFile } from "../src/core/compress";
 import { UserError } from "../src/core/errors";
 import { GOAL_MAX_BYTES, GOAL_MIN_BYTES, isProfileId, PROFILES, type ProfileId } from "../src/core/profiles";
-import { formatMegabytes, parseGoalMegabytes, type CompressionSettings } from "../src/core/settings";
+import {
+  DEFAULT_TARGET_BYTES,
+  formatMegabytes,
+  parseGoalMegabytes,
+  type CompressionSettings,
+} from "../src/core/settings";
 import { sharpImageOps } from "./sharp-image-ops";
 
 const VERSION = "1.1.0";
 
 interface CliOptions {
   files: string[];
-  profile: ProfileId;
+  profile: ProfileId | null;
   targetBytes: number | null;
   outDir: string | null;
   json: boolean;
@@ -30,8 +35,8 @@ const USAGE = `여백 CLI v${VERSION} — HWP·HWPX 문서의 사진만 다시 �
   npm run cli -- <파일...> [옵션]
 
 옵션
-  -p, --profile <light|balanced|sharp>  사진 한 장 기준 강도 (기본: sharp)
-  -t, --target <MB>                     문서 전체 목표 용량 (예: 5, 2.5, 0.5)
+  -t, --target <MB>                     문서 전체 목표 용량 (기본: 5MB)
+  -p, --profile <light|balanced|sharp>  사진 한 장 기준 강도 (지정하면 목표 용량 대신 적용)
   -o, --out <폴더>                      결과 파일을 저장할 폴더 (기본: 원본과 같은 폴더)
       --details                         사진별 처리 결과를 함께 출력
       --json                            결과를 JSON으로 출력
@@ -46,8 +51,8 @@ const USAGE = `여백 CLI v${VERSION} — HWP·HWPX 문서의 사진만 다시 �
 function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
     files: [],
-    profile: "sharp",
-    targetBytes: null,
+    profile: null,
+    targetBytes: DEFAULT_TARGET_BYTES,
     outDir: null,
     json: false,
     details: false,
@@ -65,19 +70,23 @@ function parseArgs(argv: string[]): CliOptions {
       const value = argv[++i];
       if (!isProfileId(value)) throw new UserError("--profile 값은 light, balanced, sharp 중 하나여야 해요.");
       options.profile = value;
+      options.targetBytes = null;
     } else if (arg.startsWith("--profile=")) {
       const value = arg.slice("--profile=".length);
       if (!isProfileId(value)) throw new UserError("--profile 값은 light, balanced, sharp 중 하나여야 해요.");
       options.profile = value;
+      options.targetBytes = null;
     } else if (arg === "-t" || arg === "--target") {
       const value = argv[++i];
       const goal = value ? parseGoalMegabytes(value) : null;
       if (!goal) throw new UserError(`--target 값은 ${GOAL_MIN_BYTES / 1_000_000}MB에서 ${GOAL_MAX_BYTES / 1_000_000}MB 사이의 숫자여야 해요.`);
       options.targetBytes = goal.bytes;
+      options.profile = null;
     } else if (arg.startsWith("--target=")) {
       const goal = parseGoalMegabytes(arg.slice("--target=".length));
       if (!goal) throw new UserError(`--target 값은 ${GOAL_MIN_BYTES / 1_000_000}MB에서 ${GOAL_MAX_BYTES / 1_000_000}MB 사이의 숫자여야 해요.`);
       options.targetBytes = goal.bytes;
+      options.profile = null;
     } else if (arg === "-o" || arg === "--out") {
       const value = argv[++i];
       if (!value) throw new UserError("--out 뒤에 저장할 폴더를 적어 주세요.");
@@ -124,7 +133,7 @@ async function main(): Promise<void> {
   const settings: CompressionSettings =
     options.targetBytes !== null
       ? { mode: "target", targetBytes: options.targetBytes }
-      : { mode: "profile", profileId: options.profile };
+      : { mode: "profile", profileId: options.profile ?? "sharp" };
   const settingName =
     settings.mode === "target"
       ? `목표 ${formatMegabytes(settings.targetBytes)}MB 이하`
